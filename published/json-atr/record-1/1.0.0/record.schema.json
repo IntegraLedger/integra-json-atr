@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.integraledger.com/json-atr/record-1/1.0.0/record.schema.json",
+  "$comment": "This file is licensed under the Apache License, version 2.0. Beside each `pattern`, a `not` says a second time, without an anchor, that the string is made of visible ASCII characters only. A validator in whose regular expressions `$` also matches before a line break then gives the same answer as one that follows ECMA-262.",
+  "title": "Integra JSON ATR for LCP, form 1",
+  "description": "A record: one JSON object that holds the terms of one sale. ATR stands for Agentic Transaction Record, and LCP for Legal Context Protocol. This schema describes form 1 of the record, with a seller's part of major version 1. Where these words say more than the keywords check, the words govern. No object in a record names a member twice: two names are the same when, once their escapes are read, they are the same code points. No name of a member and no string in a record holds a surrogate that is not one of a pair, or a noncharacter: RFC 7493 forbids both, and the noncharacters are U+FDD0 to U+FDEF and the last two code points of each plane, such as U+FFFF. No number in a record is a negative zero. None is another number once it is read as an IEEE 754 double-precision number, the nearest one and of two equally near the even one, and written again as RFC 8785 writes a number: in the fewest digits that read back as it, of several such those nearest to it, and of two equally near the one whose last digit is even. So `9007199254740993`, `0.10000000000000001` and `1e-400` are not taken. None is beyond the largest such number, as `1e400` is. `0.1`, `5.00` and `1e2` are taken.",
+  "type": "object",
+  "required": ["atr", "id", "issued", "offer"],
+  "additionalProperties": false,
+  "properties": {
+    "atr": {
+      "description": "The number of the record's form. It is the number 1.",
+      "const": 1
+    },
+    "id": {
+      "description": "The record's identifier: a UUID made at random, in its lowercase 8-4-4-4-12 form. The pattern checks the form only.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "not": { "type": "string", "pattern": "[^!-~]" }
+    },
+    "issued": {
+      "description": "When the record was written: a UTC time to the second, as YYYY-MM-DDTHH:MM:SSZ. It is a time that exists in the proleptic Gregorian calendar: there is no month 13, no 30 February, no hour 24 and no leap second. The year 0000 is a year of the calendar. The pattern takes more than that, and these words govern.",
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]Z$",
+      "not": { "type": "string", "pattern": "[^!-~]" }
+    },
+    "offer": {
+      "description": "The seller's part of the record.",
+      "$ref": "#/$defs/sellersPart"
+    }
+  },
+  "$defs": {
+    "sellersPart": {
+      "description": "What the seller says of one sale. This object names its own version. It may hold members that its version does not name. A later version may come to use such a name, so a seller's own members belong inside `terms`.",
+      "type": "object",
+      "required": ["version", "terms"],
+      "dependentRequired": {
+        "signatures": ["sale", "offered", "signingInput"]
+      },
+      "properties": {
+        "version": {
+          "description": "The version of the seller's part that this one follows: `1.` and the minor number, as `1.0`. Neither number has a leading zero, and the whole string has at most 16 characters.",
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^1[.](0|[1-9][0-9]*)$",
+          "not": { "type": "string", "pattern": "[^!-~]" }
+        },
+        "terms": {
+          "description": "The terms of the sale themselves, never a link to them, as the seller's own JSON object. This schema says nothing of what is inside it. Where the language of the terms is said, it is said inside them. An amount belongs in a string, because a JSON number does not keep trailing zeros: 5.00 written as a number is the number 5, and \"5.00\" stays as it is.",
+          "type": "object",
+          "minProperties": 1
+        },
+        "termsSchema": {
+          "description": "A reference to the published schema that the terms follow, where they follow one. A schema is a file, so `sha256` is required here. It may hold other members.",
+          "type": "object",
+          "required": ["id", "sha256"],
+          "properties": {
+            "id": {
+              "description": "The identifier of the schema that the terms follow.",
+              "$ref": "#/$defs/identifier"
+            },
+            "sha256": {
+              "description": "The SHA-256 of that schema's file.",
+              "$ref": "#/$defs/sha256"
+            }
+          }
+        },
+        "sale": {
+          "description": "The seller's own identifier for this sale. It is required where `signatures` is present.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "offered": {
+          "description": "The seller's own time of making this offer, written into the part before it is signed. It is written as `issued` is written: a UTC time to the second that exists in the proleptic Gregorian calendar, as YYYY-MM-DDTHH:MM:SSZ. The pattern takes more than that, and these words govern. This member is required where `signatures` is present.",
+          "type": "string",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]Z$",
+          "not": { "type": "string", "pattern": "[^!-~]" }
+        },
+        "accounts": {
+          "description": "The accounts the seller is paid at. Each is the seller's own string, and no two are the same.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1, "maxLength": 512 }
+        },
+        "signatures": {
+          "description": "Signatures by the seller's accounts. Where this member is present, `sale`, `offered` and `signingInput` are present too.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/signature" }
+        },
+        "attestations": {
+          "description": "Statements about the parties to the sale, each in an entry that says whom it is about and who issued it.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/attestation" }
+        },
+        "signingInput": {
+          "description": "The definition of the text that the signatures of this part are over. That text is `prefix` and then a digest, with nothing between them and nothing after. The digest is taken of the bytes of the seller's part without the member that `without` names, which is `signatures`. Nothing else is left out: the terms, the entries of `attestations`, this member itself and any member that the version does not name are in those bytes. With the digest `sha256`, its four members define the text whole. It holds those four members and no others. It is required where `signatures` is present.",
+          "type": "object",
+          "required": ["without", "canonicalizationMethod", "digestMethod", "prefix"],
+          "additionalProperties": false,
+          "properties": {
+            "without": {
+              "description": "The names of the members of the seller's part that are left out before the rest is written as bytes. It is the list that holds the one name `signatures`.",
+              "const": ["signatures"]
+            },
+            "canonicalizationMethod": {
+              "description": "The identifier of the public standard by which the seller's part, without its member `signatures`, is written as bytes.",
+              "$ref": "#/$defs/identifier"
+            },
+            "digestMethod": {
+              "description": "The name of the digest that is taken of those bytes: 1 to 64 visible ASCII characters. The name `sha256` is the SHA-256, written as 64 lowercase hexadecimal digits. This schema takes any such name, and does not say how a digest of another name is written.",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[!-~]+$",
+              "not": { "type": "string", "pattern": "[^!-~]" }
+            },
+            "prefix": {
+              "description": "The text that stands before the digest: 1 to 1024 characters, each a visible ASCII character or a space.",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024,
+              "not": { "type": "string", "pattern": "[^ -~]" }
+            }
+          }
+        }
+      }
+    },
+    "signature": {
+      "description": "One signature by one of the seller's accounts. It may hold other members.",
+      "type": "object",
+      "required": ["account", "method", "signature"],
+      "properties": {
+        "account": {
+          "description": "The account that signed.",
+          "$ref": "#/$defs/account"
+        },
+        "method": {
+          "description": "The way the account signed, as a reference to its public definition. That definition says how the text is signed, and how the signature and, where there is one, the public key are written.",
+          "$ref": "#/$defs/reference"
+        },
+        "signature": {
+          "description": "The signature itself, in visible ASCII characters.",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[!-~]+$",
+          "not": { "type": "string", "pattern": "[^!-~]" }
+        },
+        "publicKey": {
+          "description": "The public key of the account that signed, in visible ASCII characters. It is present only where the way of signing needs it.",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[!-~]+$",
+          "not": { "type": "string", "pattern": "[^!-~]" }
+        }
+      }
+    },
+    "attestation": {
+      "description": "One entry of `attestations`: a statement about one of the parties, and what the record says of it. It may hold other members.",
+      "type": "object",
+      "required": ["party", "account", "issuer", "format", "attestation"],
+      "properties": {
+        "party": {
+          "description": "The party that the statement is about.",
+          "enum": ["seller", "buyer"]
+        },
+        "account": {
+          "description": "The account that the statement is about. It is an account of the party that `party` names.",
+          "$ref": "#/$defs/account"
+        },
+        "issuer": {
+          "description": "The identifier of the one who issued the statement.",
+          "$ref": "#/$defs/identifier"
+        },
+        "format": {
+          "description": "The format that the statement is in, as a reference to its public definition.",
+          "$ref": "#/$defs/reference"
+        },
+        "attestation": {
+          "description": "The statement itself, whole, as a JSON object.",
+          "type": "object",
+          "minProperties": 1
+        }
+      }
+    },
+    "account": {
+      "description": "An account, written as CAIP-10 writes one: a namespace, a reference and an address, joined by colons.",
+      "type": "string",
+      "pattern": "^[-a-z0-9]{3,8}:[-_a-zA-Z0-9]{1,32}:[-.%a-zA-Z0-9]{1,128}$",
+      "not": { "type": "string", "pattern": "[^!-~]" }
+    },
+    "identifier": {
+      "description": "An identifier with its scheme, of at most 2048 characters: a URI, such as an address that begins `https:`, a DID or a URN, or an account as CAIP-10 writes it. Its scheme is made of letters, digits, `+`, `-` and `.`. A colon stands after it, and after the colon one or more of the characters that RFC 3986 allows in a URI. The pattern takes more than a URI or an account, and these words govern. Where a member takes an identifier, a string that begins `did:` or `urn:` is a DID or a URN, never an account.",
+      "type": "string",
+      "maxLength": 2048,
+      "pattern": "^[-+.a-zA-Z0-9]+:[!#-;=?-Z\\[\\]_a-z~]+$",
+      "not": { "type": "string", "pattern": "[^!-~]" }
+    },
+    "reference": {
+      "description": "A reference to something that is published: the identifier that its publisher gave it. Where it is a file, the reference may give the SHA-256 of that file. It may hold other members.",
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": {
+          "description": "The identifier of what is referred to.",
+          "$ref": "#/$defs/identifier"
+        },
+        "sha256": {
+          "description": "The SHA-256 of the file, where what is referred to is a file.",
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "sha256": {
+      "description": "A SHA-256, as 64 lowercase hexadecimal digits.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "not": { "type": "string", "pattern": "[^!-~]" }
+    }
+  }
+}

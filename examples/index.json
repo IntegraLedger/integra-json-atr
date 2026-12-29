@@ -1,0 +1,829 @@
+{
+  "about": "Every example is made up and names nothing real. In `signatures`, `attestations`, `termsSchema` and `signingInput`, the values show the shape only. Each file under `fits` fits the schema. Each file under `doesNotFit` fails for one reason only: `at` is the place of the fault, as a JSON Pointer in which the empty string is the whole document, and `keywords` are the keywords of the schema that refuse it, as a validator with the regular expressions of ECMA-262 reports them. Where a member is missing or is not allowed, `member` is its name.",
+  "schema": "https://schemas.integraledger.com/json-atr/record-1/1.0.0/record.schema.json",
+  "fits": [
+    {
+      "file": "fits/smallest.json",
+      "shows": "The smallest record: the required members and no others, with one member in `terms`."
+    },
+    {
+      "file": "fits/every-optional-member.json",
+      "shows": "A record with every optional member. The seller's part is signed, so it holds the definition of the text that its signatures are over. Each signature and each statement names the public definition of its kind, and each statement names the account it is about and who issued it."
+    },
+    {
+      "file": "fits/member-not-named.json",
+      "shows": "A record whose seller's part holds a member, `exampleMember`, that its version does not name."
+    },
+    {
+      "file": "fits/terms-schema.json",
+      "shows": "A record whose terms follow a published schema, which `termsSchema` names. The schema and its SHA-256 are made up."
+    },
+    {
+      "file": "fits/later-minor-version.json",
+      "shows": "A record of a later minor version, `1.4`. It has a member that no version names yet in the seller's part, in `termsSchema`, in an entry of `signatures` and in an entry of `attestations`. The schema takes it."
+    },
+    {
+      "file": "fits/shortest-strings.json",
+      "shows": "A record in which each string that has a least length is at it: one character in `sale`, in an entry of `accounts`, in the name of the digest, in the prefix, in the signature and in the public key, and an account whose parts have 3, 1 and 1 characters. Its times are on day 20 and in hour 10."
+    },
+    {
+      "file": "fits/longest-strings.json",
+      "shows": "A record in which each string that has a greatest length is at it: 16 characters in the version, 128 in `sale`, 512 in an entry of `accounts`, 64 in the name of the digest, 1024 in the prefix and 2048 in an identifier, and an account whose parts have 8, 32 and 128 characters. One time is on day 31 in hour 23, the other on day 30 in hour 19."
+    },
+    {
+      "file": "fits/every-kind-of-character.json",
+      "shows": "A record whose issuer and whose account hold each kind of character that they may hold: in the issuer's scheme a lowercase and an uppercase letter, a digit, `+`, `-` and `.`, and after its colon lowercase and uppercase letters, digits and each sign that RFC 3986 allows; in each of the account's three parts each kind that the part takes."
+    }
+  ],
+  "doesNotFit": [
+    {
+      "file": "does-not-fit/record-in-a-list.json",
+      "shows": "The document is a list that holds a record. A record is an object.",
+      "at": "",
+      "keywords": ["type"]
+    },
+    {
+      "file": "does-not-fit/atr-missing.json",
+      "shows": "The record has no `atr`.",
+      "at": "",
+      "keywords": ["required"],
+      "member": "atr"
+    },
+    {
+      "file": "does-not-fit/id-missing.json",
+      "shows": "The record has no `id`.",
+      "at": "",
+      "keywords": ["required"],
+      "member": "id"
+    },
+    {
+      "file": "does-not-fit/issued-missing.json",
+      "shows": "The record has no `issued`.",
+      "at": "",
+      "keywords": ["required"],
+      "member": "issued"
+    },
+    {
+      "file": "does-not-fit/offer-missing.json",
+      "shows": "The record has no `offer`.",
+      "at": "",
+      "keywords": ["required"],
+      "member": "offer"
+    },
+    {
+      "file": "does-not-fit/record-member-not-named.json",
+      "shows": "The record has a fifth member, `note`. A record has four members and no others.",
+      "at": "",
+      "keywords": ["additionalProperties"],
+      "member": "note"
+    },
+    {
+      "file": "does-not-fit/atr-other-number.json",
+      "shows": "The number of the form is 2.",
+      "at": "/atr",
+      "keywords": ["const"]
+    },
+    {
+      "file": "does-not-fit/id-uppercase.json",
+      "shows": "The UUID is in uppercase.",
+      "at": "/id",
+      "keywords": ["pattern"]
+    },
+    {
+      "file": "does-not-fit/id-too-short.json",
+      "shows": "The last group of the UUID has 11 digits. It has 12.",
+      "at": "/id",
+      "keywords": ["pattern"]
+    },
+    {
+      "file": "does-not-fit/id-with-text-before.json",
+      "shows": "A letter stands before the UUID.",
+      "at": "/id",
+      "keywords": ["pattern"]
+    },
+    {
+      "file": "does-not-fit/id-with-line-break.json",
+      "shows": "The UUID is sound. A line feed stands behind it. The `not` beside the pattern refuses it in every validator. The pattern refuses it too where `$` matches only at the end of a string.",
+      "at": "/id",
+      "keywords": ["pattern", "not"]
+    },
+    {
+      "file": "does-not-fit/id-as-number.json",
+      "shows": "The identifier of the record is a number. It must be a string.",
+      "at": "/id",
+      "keywords": ["type"]
+    },
+    {
+      "file": "does-not-fit/issued-with-offset.json",
+      "shows": "The time ends in an offset, `+00:00`. It must end in `Z`.",
+      "at": "/issued",
+      "keywords": ["pattern"]
+    },
+    {
+      "file": "does-not-fit/issued-month-13.json",
+      "shows": "The time is in month 13. A year has twelve months.",
+      "at": "/issued",
+      "keywords": ["pattern"]
+    },
+    {
+      "file": "does-not-fit/issued-day-32.json",
+      "shows": "The time is on day 32. No month has one.",
+      "at": "/issued",
+      "keywords": ["pattern"]
+    },
+    {
+      "file": "does-not-fit/issued-hour-24.json",
+      "shows": "The time is in hour 24. A day ends with hour 23.",
+      "at": "/issued",
+      "keywords": ["pattern"]
+    },
+    {
+      "file": "does-not-fit/issued-minute-60.json",
+      "shows": "The time is in minute 60. An hour ends with minute 59.",
+      "at": "/issued",
+      "keywords": ["pattern"]
+    },
+    {
+      "file": "does-not-fit/issued-second-60.json",
+      "shows": "The time is in second 60. There is no leap second.",
+      "at": "/issued",
+      "keywords": ["pattern"]
+    },
+    {
+      "file": "does-not-fit/issued-with-text-before.json",
+      "shows": "A letter stands before the time.",
+      "at": "/issued",
+      "keywords": ["pattern"]
+    },
+    {
+      "file": "does-not-fit/issued-with-line-break.json",
+      "shows": "The time is sound. A line feed stands behind it. The `not` beside the pattern refuses it in every validator. The pattern refuses it too where `$` matches only at the end of a string.",
+      "at": "/issued",
+      "keywords": ["pattern", "not"]
+    },
+    {
+      "file": "does-not-fit/issued-as-number.json",
+      "shows": "The time is a number. It must be a string.",
+      "at": "/issued",
+      "keywords": ["type"]
+    },
+    {
+      "file": "does-not-fit/offer-as-list.json",
+      "shows": "The seller's part is a list. It is an object.",
+      "at": "/offer",
+      "keywords": ["type"]
+    },
+    {
+      "file": "does-not-fit/version-missing.json",
+      "shows": "The seller's part has no `version`.",
+      "at": "/offer",
+      "keywords": ["required"],
+      "member": "version"
+    },
+    {
+      "file": "does-not-fit/terms-missing.json",
+      "shows": "The seller's part has no `terms`.",
+      "at": "/offer",
+      "keywords": ["required"],
+      "member": "terms"
+    },
+    {
+      "file": "does-not-fit/version-as-number.json",
+      "shows": "The version is a number. It must be a string.",
+      "at": "/offer/version",
+      "keywords": ["type"]
+    },
+    {
+      "file": "does-not-fit/version-other-major.json",
+      "shows": "The version of the seller's part is `2.0`. This schema takes major version 1.",
+      "at": "/offer/version",
+      "keywords": ["pattern"]
+    },
+    {
+      "file": "does-not-fit/version-leading-zero.json",
+      "shows": "The minor number is `01`. It has no leading zero.",
+      "at": "/offer/version",
+      "keywords": ["pattern"]
+    },
+    {
+      "file": "does-not-fit/version-with-text-before.json",
+      "shows": "A letter stands before the version.",
+      "at": "/offer/version",
+      "keywords": ["pattern"]
+    },
+    {
+      "file": "does-not-fit/version-too-long.json",
+      "shows": "The version has 17 characters. It has at most 16.",
+      "at": "/offer/version",
+      "keywords": ["maxLength"]
+    },
+    {
+      "file": "does-not-fit/version-with-line-break.json",
+      "shows": "The version is `1.0`. A line feed stands behind it. The `not` beside the pattern refuses it in every validator. The pattern refuses it too where `$` matches only at the end of a string.",
+      "at": "/offer/version",
+      "keywords": ["pattern", "not"]
+    },
+    {
+      "file": "does-not-fit/terms-as-link.json",
+      "shows": "The terms are a link. They must be the terms themselves, as an object.",
+      "at": "/offer/terms",
+      "keywords": ["type"]
+    },
+    {
+      "file": "does-not-fit/terms-empty.json",
+      "shows": "The terms are an object with no member.",
+      "at": "/offer/terms",
+      "keywords": ["minProperties"]
+    },
+    {
+      "file": "does-not-fit/terms-schema-as-string.json",
+      "shows": "The member `termsSchema` is a string. It is a reference, as an object.",
+      "at": "/offer/termsSchema",
+      "keywords": ["type"]
+    },
+    {
+      "file": "does-not-fit/terms-schema-without-id.json",
+      "shows": "The member `termsSchema` has no `id`.",
+      "at": "/offer/termsSchema",
+      "keywords": ["required"],
+      "member": "id"
+    },
+    {
+      "file": "does-not-fit/terms-schema-without-sha256.json",
+      "shows": "The member `termsSchema` has no `sha256`. A schema is a file, so its SHA-256 is required.",
+      "at": "/offer/termsSchema",
+      "keywords": ["required"],
+      "member": "sha256"
+    },
+    {
+      "file": "does-not-fit/terms-schema-id-without-scheme.json",
+      "shows": "The identifier of the terms' schema is a bare name. It must be an identifier with its scheme, such as an address that begins `https:`.",
+      "at": "/offer/termsSchema/id",
+      "keywords": ["pattern"]
+    },
+    {
+      "file": "does-not-fit/terms-schema-sha256-too-short.json",
+      "shows": "The SHA-256 has 63 digits. It has 64.",
+      "at": "/offer/termsSchema/sha256",
+      "keywords": ["pattern"]
+    },
+    {
+      "file": "does-not-fit/terms-schema-sha256-with-line-break.json",
+      "shows": "The SHA-256 is sound. A line feed stands behind it. The `not` beside the pattern refuses it in every validator. The pattern refuses it too where `$` matches only at the end of a string.",
+      "at": "/offer/termsSchema/sha256",
+      "keywords": ["pattern", "not"]
+    },
+    {
+      "file": "does-not-fit/terms-schema-sha256-as-number.json",
+      "shows": "The SHA-256 is a number. It must be a string.",
+      "at": "/offer/termsSchema/sha256",
+      "keywords": ["type"]
+    },
+    {
+      "file": "does-not-fit/sale-as-number.json",
+      "shows": "The identifier of the sale is a number. It must be a string.",
+      "at": "/offer/sale",
+      "keywords": ["type"]
+    },
+    {
+      "file": "does-not-fit/sale-empty.json",
+      "shows": "The identifier of the sale is an empty string.",
+      "at": "/offer/sale",
+      "keywords": ["minLength"]
+    },
+    {
+      "file": "does-not-fit/sale-too-long.json",
+      "shows": "The identifier of the sale has 129 characters. It has at most 128.",
+      "at": "/offer/sale",
+      "keywords": ["maxLength"]
+    },
+    {
+      "file": "does-not-fit/offered-without-seconds.json",
+      "shows": "The seller's time has no seconds. A time is written to the second.",
+      "at": "/offer/offered",
+      "keywords": ["pattern"]
+    },
+    {
+      "file": "does-not-fit/offered-with-text-before.json",
+      "shows": "A letter stands before the seller's time.",
+      "at": "/offer/offered",
+      "keywords": ["pattern"]
+    },
+    {
+      "file": "does-not-fit/offered-with-line-break.json",
+      "shows": "The seller's time is sound. A line feed stands behind it. The `not` beside the pattern refuses it in every validator. The pattern refuses it too where `$` matches only at the end of a string.",
+      "at": "/offer/offered",
+      "keywords": ["pattern", "not"]
+    },
+    {
+      "file": "does-not-fit/offered-as-number.json",
+      "shows": "The seller's time is a number. It must be a string.",
+      "at": "/offer/offered",
+      "keywords": ["type"]
+    },
+    {
+      "file": "does-not-fit/accounts-as-string.json",
+      "shows": "The member `accounts` is a string. It is a list.",
+      "at": "/offer/accounts",
+      "keywords": ["type"]
+    },
+    {
+      "file": "does-not-fit/accounts-empty.json",
+      "shows": "The list `accounts` is empty. A list has at least one entry.",
+      "at": "/offer/accounts",
+      "keywords": ["minItems"]
+    },
+    {
+      "file": "does-not-fit/accounts-repeated.json",
+      "shows": "The list `accounts` holds the same string twice.",
+      "at": "/offer/accounts",
+      "keywords": ["uniqueItems"]
+    },
+    {
+      "file": "does-not-fit/accounts-entry-as-number.json",
+      "shows": "An entry of `accounts` is a number. It must be a string.",
+      "at": "/offer/accounts/0",
+      "keywords": ["type"]
+    },
+    {
+      "file": "does-not-fit/accounts-entry-empty.json",
+      "shows": "An entry of `accounts` is an empty string.",
+      "at": "/offer/accounts/0",
+      "keywords": ["minLength"]
+    },
+    {
+      "file": "does-not-fit/accounts-entry-too-long.json",
+      "shows": "An entry of `accounts` has 513 characters. It has at most 512.",
+      "at": "/offer/accounts/0",
+      "keywords": ["maxLength"]
+    },
+    {
+      "file": "does-not-fit/signatures-as-object.json",
+      "shows": "The member `signatures` is an object. It is a list.",
+      "at": "/offer/signatures",
+      "keywords": ["type"]
+    },
+    {
+      "file": "does-not-fit/signatures-empty.json",
+      "shows": "The list `signatures` is empty. A list has at least one entry.",
+      "at": "/offer/signatures",
+      "keywords": ["minItems"]
+    },
+    {
+      "file": "does-not-fit/signatures-without-sale.json",
+      "shows": "The seller's part has `signatures` and no `sale`.",
+      "at": "/offer",
+      "keywords": ["dependentRequired"],
+      "member": "sale"
+    },
+    {
+      "file": "does-not-fit/signatures-without-offered.json",
+      "shows": "The seller's part has `signatures` and no `offered`.",
+      "at": "/offer",
+      "keywords": ["dependentRequired"],
+      "member": "offered"
+    },
+    {
+      "file": "does-not-fit/signatures-without-signing-input.json",
+      "shows": "The seller's part has `signatures` and no `signingInput`. A signed part says what its signatures are over.",
+      "at": "/offer",
+      "keywords": ["dependentRequired"],
+      "member": "signingInput"
+    },
+    {
+      "file": "does-not-fit/attestations-as-object.json",
+      "shows": "The member `attestations` is an object. It is a list.",
+      "at": "/offer/attestations",
+      "keywords": ["type"]
+    },
+    {
+      "file": "does-not-fit/attestations-empty.json",
+      "shows": "The list `attestations` is empty. A list has at least one entry.",
+      "at": "/offer/attestations",
+      "keywords": ["minItems"]
+    },
+    {
+      "file": "does-not-fit/signing-input-as-list.json",
+      "shows": "The definition of the text that is signed is a list. It is an object.",
+      "at": "/offer/signingInput",
+      "keywords": ["type"]
+    },
+    {
+      "file": "does-not-fit/signing-input-without-without.json",
+      "shows": "The definition of the text that is signed has no `without`. It must have all four of its members.",
+      "at": "/offer/signingInput",
+      "keywords": ["required"],
+      "member": "without"
+    },
+    {
+      "file": "does-not-fit/signing-input-without-canonicalization-method.json",
+      "shows": "The definition of the text that is signed has no `canonicalizationMethod`.",
+      "at": "/offer/signingInput",
+      "keywords": ["required"],
+      "member": "canonicalizationMethod"
+    },
+    {
+      "file": "does-not-fit/signing-input-without-digest-method.json",
+      "shows": "The definition of the text that is signed has no `digestMethod`.",
+      "at": "/offer/signingInput",
+      "keywords": ["required"],
+      "member": "digestMethod"
+    },
+    {
+      "file": "does-not-fit/signing-input-without-prefix.json",
+      "shows": "The definition of the text that is signed has no `prefix`.",
+      "at": "/offer/signingInput",
+      "keywords": ["required"],
+      "member": "prefix"
+    },
+    {
+      "file": "does-not-fit/signing-input-other-member.json",
+      "shows": "The definition of the text that is signed holds a fifth member. It holds its four members and no others.",
+      "at": "/offer/signingInput",
+      "keywords": ["additionalProperties"],
+      "member": "exampleMember"
+    },
+    {
+      "file": "does-not-fit/signing-input-leaves-out-the-terms.json",
+      "shows": "The list `without` names `terms` as well. Nothing but `signatures` is left out of the text that is signed.",
+      "at": "/offer/signingInput/without",
+      "keywords": ["const"]
+    },
+    {
+      "file": "does-not-fit/signing-input-leaves-nothing-out.json",
+      "shows": "The list `without` is empty. It holds the one name `signatures`.",
+      "at": "/offer/signingInput/without",
+      "keywords": ["const"]
+    },
+    {
+      "file": "does-not-fit/signing-input-canonicalization-method-without-scheme.json",
+      "shows": "The canonicalization method is a bare name. It must be an identifier with its scheme.",
+      "at": "/offer/signingInput/canonicalizationMethod",
+      "keywords": ["pattern"]
+    },
+    {
+      "file": "does-not-fit/signing-input-digest-method-empty.json",
+      "shows": "The name of the digest is an empty string.",
+      "at": "/offer/signingInput/digestMethod",
+      "keywords": ["minLength", "pattern"]
+    },
+    {
+      "file": "does-not-fit/signing-input-digest-method-too-long.json",
+      "shows": "The name of the digest has 65 characters. It has at most 64.",
+      "at": "/offer/signingInput/digestMethod",
+      "keywords": ["maxLength"]
+    },
+    {
+      "file": "does-not-fit/signing-input-digest-method-with-space.json",
+      "shows": "The name of the digest has a space in it. A space is not a visible ASCII character, so the pattern refuses it and so does the `not` beside the pattern.",
+      "at": "/offer/signingInput/digestMethod",
+      "keywords": ["pattern", "not"]
+    },
+    {
+      "file": "does-not-fit/signing-input-digest-method-with-line-break.json",
+      "shows": "The name of the digest is sound. A line feed stands behind it. The `not` beside the pattern refuses it in every validator. The pattern refuses it too where `$` matches only at the end of a string.",
+      "at": "/offer/signingInput/digestMethod",
+      "keywords": ["pattern", "not"]
+    },
+    {
+      "file": "does-not-fit/signing-input-digest-method-as-number.json",
+      "shows": "The name of the digest is a number. It must be a string.",
+      "at": "/offer/signingInput/digestMethod",
+      "keywords": ["type"]
+    },
+    {
+      "file": "does-not-fit/signing-input-prefix-as-number.json",
+      "shows": "The prefix is a number. It must be a string.",
+      "at": "/offer/signingInput/prefix",
+      "keywords": ["type"]
+    },
+    {
+      "file": "does-not-fit/signing-input-prefix-empty.json",
+      "shows": "The prefix is an empty string.",
+      "at": "/offer/signingInput/prefix",
+      "keywords": ["minLength"]
+    },
+    {
+      "file": "does-not-fit/signing-input-prefix-too-long.json",
+      "shows": "The prefix has 1025 characters. It has at most 1024.",
+      "at": "/offer/signingInput/prefix",
+      "keywords": ["maxLength"]
+    },
+    {
+      "file": "does-not-fit/signing-input-prefix-beyond-ascii.json",
+      "shows": "The prefix holds a letter with an accent. Each of its characters is a visible ASCII character or a space.",
+      "at": "/offer/signingInput/prefix",
+      "keywords": ["not"]
+    },
+    {
+      "file": "does-not-fit/signing-input-prefix-with-line-break.json",
+      "shows": "The prefix ends in a line feed. A line feed is neither a visible ASCII character nor a space.",
+      "at": "/offer/signingInput/prefix",
+      "keywords": ["not"]
+    },
+    {
+      "file": "does-not-fit/signature-entry-as-string.json",
+      "shows": "The entry of `signatures` is a string. It is an object.",
+      "at": "/offer/signatures/0",
+      "keywords": ["type"]
+    },
+    {
+      "file": "does-not-fit/signature-without-account.json",
+      "shows": "The entry of `signatures` has no `account`.",
+      "at": "/offer/signatures/0",
+      "keywords": ["required"],
+      "member": "account"
+    },
+    {
+      "file": "does-not-fit/signature-without-method.json",
+      "shows": "The entry of `signatures` has no `method`.",
+      "at": "/offer/signatures/0",
+      "keywords": ["required"],
+      "member": "method"
+    },
+    {
+      "file": "does-not-fit/signature-without-signature.json",
+      "shows": "The entry of `signatures` has no `signature`.",
+      "at": "/offer/signatures/0",
+      "keywords": ["required"],
+      "member": "signature"
+    },
+    {
+      "file": "does-not-fit/signature-account-incomplete.json",
+      "shows": "The account has two parts. CAIP-10 writes an account in three.",
+      "at": "/offer/signatures/0/account",
+      "keywords": ["pattern"]
+    },
+    {
+      "file": "does-not-fit/signature-account-with-line-break.json",
+      "shows": "The account is sound. A line feed stands behind it. The `not` beside the pattern refuses it in every validator. The pattern refuses it too where `$` matches only at the end of a string.",
+      "at": "/offer/signatures/0/account",
+      "keywords": ["pattern", "not"]
+    },
+    {
+      "file": "does-not-fit/signature-account-as-number.json",
+      "shows": "The account is a number. It must be a string.",
+      "at": "/offer/signatures/0/account",
+      "keywords": ["type"]
+    },
+    {
+      "file": "does-not-fit/signature-method-as-name.json",
+      "shows": "The method is a bare name. It must be a reference to the method's public definition, as an object with an `id`.",
+      "at": "/offer/signatures/0/method",
+      "keywords": ["type"]
+    },
+    {
+      "file": "does-not-fit/signature-method-without-id.json",
+      "shows": "The reference to the method's definition has no `id`. A definition is named by its identifier.",
+      "at": "/offer/signatures/0/method",
+      "keywords": ["required"],
+      "member": "id"
+    },
+    {
+      "file": "does-not-fit/signature-method-id-without-scheme.json",
+      "shows": "The identifier of the method's definition is a bare name. It must be an identifier with its scheme.",
+      "at": "/offer/signatures/0/method/id",
+      "keywords": ["pattern"]
+    },
+    {
+      "file": "does-not-fit/signature-empty.json",
+      "shows": "The signature is an empty string.",
+      "at": "/offer/signatures/0/signature",
+      "keywords": ["minLength", "pattern"]
+    },
+    {
+      "file": "does-not-fit/signature-with-space.json",
+      "shows": "The signature has a space in it. A space is not a visible ASCII character, so the pattern refuses it and so does the `not` beside the pattern.",
+      "at": "/offer/signatures/0/signature",
+      "keywords": ["pattern", "not"]
+    },
+    {
+      "file": "does-not-fit/signature-with-line-break.json",
+      "shows": "The signature is sound. A line feed stands behind it. The `not` beside the pattern refuses it in every validator. The pattern refuses it too where `$` matches only at the end of a string.",
+      "at": "/offer/signatures/0/signature",
+      "keywords": ["pattern", "not"]
+    },
+    {
+      "file": "does-not-fit/signature-as-number.json",
+      "shows": "The signature is a number. It must be a string.",
+      "at": "/offer/signatures/0/signature",
+      "keywords": ["type"]
+    },
+    {
+      "file": "does-not-fit/public-key-empty.json",
+      "shows": "The public key is an empty string.",
+      "at": "/offer/signatures/0/publicKey",
+      "keywords": ["minLength", "pattern"]
+    },
+    {
+      "file": "does-not-fit/public-key-with-space.json",
+      "shows": "The public key has a space in it. A space is not a visible ASCII character.",
+      "at": "/offer/signatures/0/publicKey",
+      "keywords": ["pattern", "not"]
+    },
+    {
+      "file": "does-not-fit/public-key-with-line-break.json",
+      "shows": "The public key is sound. A line feed stands behind it. The `not` beside the pattern refuses it in every validator. The pattern refuses it too where `$` matches only at the end of a string.",
+      "at": "/offer/signatures/0/publicKey",
+      "keywords": ["pattern", "not"]
+    },
+    {
+      "file": "does-not-fit/public-key-as-number.json",
+      "shows": "The public key is a number. It must be a string.",
+      "at": "/offer/signatures/0/publicKey",
+      "keywords": ["type"]
+    },
+    {
+      "file": "does-not-fit/attestation-entry-as-string.json",
+      "shows": "The entry of `attestations` is a string. It is an object.",
+      "at": "/offer/attestations/0",
+      "keywords": ["type"]
+    },
+    {
+      "file": "does-not-fit/attestation-without-party.json",
+      "shows": "The entry of `attestations` does not name the party that the statement is about.",
+      "at": "/offer/attestations/0",
+      "keywords": ["required"],
+      "member": "party"
+    },
+    {
+      "file": "does-not-fit/attestation-without-account.json",
+      "shows": "The entry of `attestations` does not name the account that the statement is about.",
+      "at": "/offer/attestations/0",
+      "keywords": ["required"],
+      "member": "account"
+    },
+    {
+      "file": "does-not-fit/attestation-without-issuer.json",
+      "shows": "The entry of `attestations` does not name the one who issued the statement.",
+      "at": "/offer/attestations/0",
+      "keywords": ["required"],
+      "member": "issuer"
+    },
+    {
+      "file": "does-not-fit/attestation-without-format.json",
+      "shows": "The entry of `attestations` does not name the format that the statement is in.",
+      "at": "/offer/attestations/0",
+      "keywords": ["required"],
+      "member": "format"
+    },
+    {
+      "file": "does-not-fit/attestation-without-attestation.json",
+      "shows": "The entry of `attestations` holds no statement.",
+      "at": "/offer/attestations/0",
+      "keywords": ["required"],
+      "member": "attestation"
+    },
+    {
+      "file": "does-not-fit/attestation-other-party.json",
+      "shows": "The party is `broker`. It must be `seller` or `buyer`.",
+      "at": "/offer/attestations/0/party",
+      "keywords": ["enum"]
+    },
+    {
+      "file": "does-not-fit/attestation-account-incomplete.json",
+      "shows": "The account that the statement is about has one part. CAIP-10 writes an account in three.",
+      "at": "/offer/attestations/0/account",
+      "keywords": ["pattern"]
+    },
+    {
+      "file": "does-not-fit/attestation-account-namespace-too-short.json",
+      "shows": "The namespace of the account has 2 characters. It has 3 to 8.",
+      "at": "/offer/attestations/0/account",
+      "keywords": ["pattern"]
+    },
+    {
+      "file": "does-not-fit/attestation-account-namespace-too-long.json",
+      "shows": "The namespace of the account has 9 characters. It has 3 to 8.",
+      "at": "/offer/attestations/0/account",
+      "keywords": ["pattern"]
+    },
+    {
+      "file": "does-not-fit/attestation-account-reference-empty.json",
+      "shows": "The reference of the account is empty. It has 1 to 32 characters.",
+      "at": "/offer/attestations/0/account",
+      "keywords": ["pattern"]
+    },
+    {
+      "file": "does-not-fit/attestation-account-address-empty.json",
+      "shows": "The address of the account is empty. It has 1 to 128 characters.",
+      "at": "/offer/attestations/0/account",
+      "keywords": ["pattern"]
+    },
+    {
+      "file": "does-not-fit/attestation-account-namespace-uppercase.json",
+      "shows": "The namespace of the account has an uppercase letter. It holds `a` to `z`, `0` to `9` and `-`.",
+      "at": "/offer/attestations/0/account",
+      "keywords": ["pattern"]
+    },
+    {
+      "file": "does-not-fit/attestation-account-reference-too-long.json",
+      "shows": "The reference of the account has 33 characters. It has 1 to 32.",
+      "at": "/offer/attestations/0/account",
+      "keywords": ["pattern"]
+    },
+    {
+      "file": "does-not-fit/attestation-account-address-too-long.json",
+      "shows": "The address of the account has 129 characters. It has 1 to 128.",
+      "at": "/offer/attestations/0/account",
+      "keywords": ["pattern"]
+    },
+    {
+      "file": "does-not-fit/attestation-account-address-with-slash.json",
+      "shows": "The address of the account holds a slash. It holds letters, digits, `-`, `.` and `%`.",
+      "at": "/offer/attestations/0/account",
+      "keywords": ["pattern"]
+    },
+    {
+      "file": "does-not-fit/attestation-issuer-as-number.json",
+      "shows": "The issuer is a number. It must be a string.",
+      "at": "/offer/attestations/0/issuer",
+      "keywords": ["type"]
+    },
+    {
+      "file": "does-not-fit/attestation-issuer-without-scheme.json",
+      "shows": "The issuer is a bare name. It must be an identifier with its scheme, such as an address that begins `https:`.",
+      "at": "/offer/attestations/0/issuer",
+      "keywords": ["pattern"]
+    },
+    {
+      "file": "does-not-fit/attestation-issuer-scheme-with-underscore.json",
+      "shows": "The scheme of the issuer begins with an underscore. A scheme is made of letters, digits, `+`, `-` and `.`.",
+      "at": "/offer/attestations/0/issuer",
+      "keywords": ["pattern"]
+    },
+    {
+      "file": "does-not-fit/attestation-issuer-nothing-before-colon.json",
+      "shows": "Nothing stands before the colon of the issuer. An identifier begins with its scheme.",
+      "at": "/offer/attestations/0/issuer",
+      "keywords": ["pattern"]
+    },
+    {
+      "file": "does-not-fit/attestation-issuer-nothing-after-colon.json",
+      "shows": "Nothing stands after the colon of the issuer.",
+      "at": "/offer/attestations/0/issuer",
+      "keywords": ["pattern"]
+    },
+    {
+      "file": "does-not-fit/attestation-issuer-with-backslash.json",
+      "shows": "The issuer holds a backslash, which RFC 3986 does not allow in a URI.",
+      "at": "/offer/attestations/0/issuer",
+      "keywords": ["pattern"]
+    },
+    {
+      "file": "does-not-fit/attestation-issuer-too-long.json",
+      "shows": "The issuer has 2049 characters. An identifier has at most 2048.",
+      "at": "/offer/attestations/0/issuer",
+      "keywords": ["maxLength"]
+    },
+    {
+      "file": "does-not-fit/attestation-issuer-with-line-break.json",
+      "shows": "The issuer is sound. A line feed stands behind it. The `not` beside the pattern refuses it in every validator. The pattern refuses it too where `$` matches only at the end of a string.",
+      "at": "/offer/attestations/0/issuer",
+      "keywords": ["pattern", "not"]
+    },
+    {
+      "file": "does-not-fit/attestation-format-as-name.json",
+      "shows": "The format is a bare name. It must be a reference to the format's public definition, as an object with an `id`.",
+      "at": "/offer/attestations/0/format",
+      "keywords": ["type"]
+    },
+    {
+      "file": "does-not-fit/attestation-format-without-id.json",
+      "shows": "The reference to the format's definition has no `id`.",
+      "at": "/offer/attestations/0/format",
+      "keywords": ["required"],
+      "member": "id"
+    },
+    {
+      "file": "does-not-fit/attestation-format-id-without-scheme.json",
+      "shows": "The identifier of the format's definition is a bare name. It must be an identifier with its scheme.",
+      "at": "/offer/attestations/0/format/id",
+      "keywords": ["pattern"]
+    },
+    {
+      "file": "does-not-fit/attestation-format-sha256-uppercase.json",
+      "shows": "The SHA-256 of the format's definition is in uppercase. It must be 64 lowercase hexadecimal digits.",
+      "at": "/offer/attestations/0/format/sha256",
+      "keywords": ["pattern"]
+    },
+    {
+      "file": "does-not-fit/attestation-format-sha256-too-long.json",
+      "shows": "The SHA-256 of the format's definition has 65 digits. It has 64.",
+      "at": "/offer/attestations/0/format/sha256",
+      "keywords": ["pattern"]
+    },
+    {
+      "file": "does-not-fit/attestation-as-string.json",
+      "shows": "The statement is a string. It must be an object.",
+      "at": "/offer/attestations/0/attestation",
+      "keywords": ["type"]
+    },
+    {
+      "file": "does-not-fit/attestation-empty.json",
+      "shows": "The statement is an object with no member.",
+      "at": "/offer/attestations/0/attestation",
+      "keywords": ["minProperties"]
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# Git stores and checks out every file byte for byte, so that a published file keeps its SHA-256 on every system.
+* -text

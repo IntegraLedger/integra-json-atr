@@ -1,0 +1,31 @@
+{
+  "atr": 1,
+  "id": "8e4f2a6b-19c3-4d7e-a5b0-3c6d9e1f2a47",
+  "issued": "2027-01-15T09:30:00Z",
+  "offer": {
+    "version": "1.0",
+    "terms": {
+      "language": "en",
+      "item": "One wooden chair",
+      "price": {
+        "amount": "25.00",
+        "unit": "example credit"
+      },
+      "delivery": "Within 14 days of payment"
+    },
+    "attestations": [
+      {
+        "party": "seller",
+        "account": "ex-1:aZ-_9:aZ9-.%",
+        "issuer": "eX-a+b.c0://azAZ09-._~!$&'()*+,;=%20:@[v1.example]/?#",
+        "format": {
+          "id": "https://standards.example/example-format/1",
+          "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+        },
+        "attestation": {
+          "statement": "This is a made-up statement about the seller."
+        }
+      }
+    ]
+  }
+}

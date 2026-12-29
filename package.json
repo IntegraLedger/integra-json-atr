@@ -1,0 +1,14 @@
+{
+  "name": "integra-json-atr",
+  "description": "The JSON Schema of the Integra JSON ATR for LCP, with examples and a check of both.",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.28.13",
+  "scripts": {
+    "check": "node check.mjs"
+  },
+  "devDependencies": {
+    "ajv": "8.21.0"
+  }
+}

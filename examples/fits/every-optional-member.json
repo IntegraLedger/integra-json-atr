@@ -1,0 +1,78 @@
+{
+  "atr": 1,
+  "id": "f59f33df-c0ab-41c6-82cc-35e8c49cb4f9",
+  "issued": "2027-01-15T09:30:00Z",
+  "offer": {
+    "version": "1.0",
+    "terms": {
+      "language": "en",
+      "item": "One wooden chair",
+      "price": {
+        "amount": "25.00",
+        "unit": "example credit"
+      },
+      "delivery": "Within 14 days of payment"
+    },
+    "termsSchema": {
+      "id": "https://schemas.example/chair-sale/1.0.0",
+      "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "sale": "example-sale-1",
+    "offered": "2027-01-15T09:29:30Z",
+    "accounts": [
+      "example-account-1",
+      "example-account-2"
+    ],
+    "signatures": [
+      {
+        "account": "example:1:account-1",
+        "method": {
+          "id": "https://standards.example/example-method/1",
+          "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+        },
+        "signature": "example-signature"
+      },
+      {
+        "account": "example:1:account-2",
+        "method": {
+          "id": "urn:example:method:2"
+        },
+        "signature": "example-signature",
+        "publicKey": "example-public-key"
+      }
+    ],
+    "attestations": [
+      {
+        "party": "seller",
+        "account": "example:1:account-1",
+        "issuer": "https://issuer.example",
+        "format": {
+          "id": "https://standards.example/example-format/1",
+          "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+        },
+        "attestation": {
+          "statement": "This is a made-up statement about the seller."
+        }
+      },
+      {
+        "party": "buyer",
+        "account": "example:1:account-9",
+        "issuer": "example:1:account-5",
+        "format": {
+          "id": "urn:example:format:1"
+        },
+        "attestation": {
+          "statement": "This is a made-up statement about the buyer."
+        }
+      }
+    ],
+    "signingInput": {
+      "without": [
+        "signatures"
+      ],
+      "canonicalizationMethod": "https://standards.example/canonical-json/1",
+      "digestMethod": "sha256",
+      "prefix": "EXAMPLE-SIGNATURE-1 sha256:"
+    }
+  }
+}

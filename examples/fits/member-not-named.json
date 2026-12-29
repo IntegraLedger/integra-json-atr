@@ -1,0 +1,18 @@
+{
+  "atr": 1,
+  "id": "04bb4d63-3fb5-4c48-ae3d-0930701d4590",
+  "issued": "2027-01-15T09:30:00Z",
+  "offer": {
+    "version": "1.0",
+    "terms": {
+      "language": "en",
+      "item": "One wooden chair",
+      "price": {
+        "amount": "25.00",
+        "unit": "example credit"
+      },
+      "delivery": "Within 14 days of payment"
+    },
+    "exampleMember": "The version of this seller's part does not name this member."
+  }
+}

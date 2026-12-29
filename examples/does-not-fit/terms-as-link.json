@@ -1,0 +1,9 @@
+{
+  "atr": 1,
+  "id": "ff61e450-d031-4543-a092-fcb9e17d6661",
+  "issued": "2027-01-15T09:30:00Z",
+  "offer": {
+    "version": "1.0",
+    "terms": "https://seller.example/terms/chair"
+  }
+}

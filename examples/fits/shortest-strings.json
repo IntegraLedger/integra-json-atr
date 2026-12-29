@@ -1,0 +1,40 @@
+{
+  "atr": 1,
+  "id": "5b1f0c1e-2a57-4d0c-9a3e-6f1f4c9d2b10",
+  "issued": "2027-10-20T10:00:30Z",
+  "offer": {
+    "version": "1.0",
+    "terms": {
+      "language": "en",
+      "item": "One wooden chair",
+      "price": {
+        "amount": "25.00",
+        "unit": "example credit"
+      },
+      "delivery": "Within 14 days of payment"
+    },
+    "sale": "1",
+    "offered": "2027-10-20T10:00:00Z",
+    "accounts": [
+      "1"
+    ],
+    "signatures": [
+      {
+        "account": "exa:1:a",
+        "method": {
+          "id": "urn:example:method:2"
+        },
+        "signature": "1",
+        "publicKey": "1"
+      }
+    ],
+    "signingInput": {
+      "without": [
+        "signatures"
+      ],
+      "canonicalizationMethod": "https://standards.example/canonical-json/1",
+      "digestMethod": "1",
+      "prefix": " "
+    }
+  }
+}
